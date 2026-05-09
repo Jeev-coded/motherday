@@ -1,0 +1,218 @@
+
+<style>
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes heartbeat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+  @keyframes petal { 0%{transform:translateY(-30px) rotate(0deg);opacity:0} 10%{opacity:1} 90%{opacity:.7} 100%{transform:translateY(110vh) rotate(400deg);opacity:0} }
+  @keyframes shimmer { 0%,100%{opacity:.7} 50%{opacity:1} }
+  @keyframes slideIn { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
+  *{box-sizing:border-box;margin:0;padding:0}
+  .wrap { font-family: 'Noto Sans Devanagari', 'Mangal', sans-serif; min-height: 540px; position: relative; overflow: hidden; }
+  .page { display:none; min-height:540px; position:relative; overflow:hidden; padding-bottom:80px; }
+  .page.active { display:block; }
+  .p1-bg { background: linear-gradient(150deg,#FAEEDA,#FBEAF0,#EEEDFE); }
+  .p2-bg { background: linear-gradient(150deg,#E1F5EE,#EEEDFE,#FBEAF0); }
+  .p3-bg { background: linear-gradient(150deg,#E6F1FB,#EAF3DE,#FAEEDA); }
+  .p4-bg { background: linear-gradient(150deg,#FBEAF0,#FCEBEB,#FAEEDA); }
+  .p5-bg { background: linear-gradient(150deg,#EEEDFE,#E1F5EE,#FAEEDA); }
+  .petal { position:absolute;font-size:20px;animation:petal linear infinite;pointer-events:none;top:-30px; }
+  .ribbon { height:6px;width:100%;background:linear-gradient(90deg,#F4C0D1,#CECBF6,#9FE1CB,#F4C0D1); }
+  .ribbon-bottom { border-radius:0 0 20px 20px; }
+  .hero { text-align:center;padding:36px 24px 20px;position:relative;z-index:2; }
+  .hero-emoji { font-size:52px;animation:float 3s ease-in-out infinite;display:inline-block;margin-bottom:10px; }
+  .hero h1 { font-size:30px;font-weight:800;color:#3C3489;line-height:1.3;animation:fadeUp .7s ease both; }
+  .hero .sub { font-size:15px;color:#712B13;font-style:italic;margin-top:6px;animation:fadeUp .7s .15s ease both;opacity:0; }
+  .page-label { font-size:12px;color:#888780;font-family:sans-serif;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase; }
+  .cards { padding:0 20px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:2; }
+  .card { background:rgba(255,255,255,.8);border-radius:16px;padding:18px 20px;border:1px solid rgba(255,255,255,.95);animation:fadeUp .7s ease both;opacity:0; }
+  .card:nth-child(1){animation-delay:.2s} .card:nth-child(2){animation-delay:.4s} .card:nth-child(3){animation-delay:.6s}
+  .card-head { display:flex;align-items:center;gap:10px;margin-bottom:8px; }
+  .card-icon { font-size:26px;animation:heartbeat 2s ease-in-out infinite; }
+  .card-title { font-size:14px;font-weight:700;color:#533AB7;font-family:sans-serif; }
+  .card-body { font-size:15px;line-height:1.85;color:#3C3489; }
+  .card-body em { color:#993556;font-style:normal;font-weight:700; }
+  .mem-grid { padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:2; }
+  .mem-card { background:rgba(255,255,255,.8);border-radius:14px;padding:16px;text-align:center;border:1px solid rgba(255,255,255,.95);animation:fadeUp .6s ease both;opacity:0; }
+  .mem-card:nth-child(1){animation-delay:.2s} .mem-card:nth-child(2){animation-delay:.35s}
+  .mem-card:nth-child(3){animation-delay:.5s} .mem-card:nth-child(4){animation-delay:.65s}
+  .mem-icon { font-size:32px;margin-bottom:6px;display:block; }
+  .mem-title { font-size:13px;font-weight:700;color:#533AB7;margin-bottom:4px;font-family:sans-serif; }
+  .mem-text { font-size:13px;color:#3C3489;line-height:1.6; }
+  .promise-list { padding:0 20px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:2; }
+  .promise-item { display:flex;align-items:flex-start;gap:12px;background:rgba(255,255,255,.8);border-radius:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.95);animation:slideIn .6s ease both;opacity:0; }
+  .promise-item:nth-child(1){animation-delay:.2s} .promise-item:nth-child(2){animation-delay:.4s}
+  .promise-item:nth-child(3){animation-delay:.6s} .promise-item:nth-child(4){animation-delay:.75s}
+  .promise-num { font-size:22px;flex-shrink:0; }
+  .promise-text { font-size:14px;color:#3C3489;line-height:1.7; }
+  .promise-text strong { color:#533AB7;display:block;margin-bottom:2px;font-size:13px;font-family:sans-serif; }
+  .final-center { text-align:center;padding:32px 24px 16px;position:relative;z-index:2; }
+  .final-big { font-size:46px;animation:float 2.5s ease-in-out infinite;display:inline-block; }
+  .final-h { font-size:28px;font-weight:800;color:#3C3489;margin:12px 0 6px;line-height:1.35; }
+  .final-sub { font-size:16px;color:#712B13;font-style:italic;margin-bottom:20px; }
+  .sign-card { background:rgba(255,255,255,.85);border-radius:18px;padding:20px 24px;margin:0 20px;border:1px solid rgba(255,255,255,.95);animation:fadeUp .7s .3s ease both;opacity:0;position:relative;z-index:2; }
+  .sign-text { font-size:16px;color:#3C3489;line-height:1.9;text-align:center; }
+  .sign-name { font-size:22px;color:#533AB7;font-style:italic;margin-top:12px;display:block;animation:shimmer 2s ease-in-out infinite; }
+  .hearts-big { font-size:28px;letter-spacing:8px;display:inline-block;animation:heartbeat 1.5s ease-in-out infinite;margin-top:8px; }
+  .nav { position:absolute;bottom:18px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:16px;z-index:10; }
+  .nav-btn { background:rgba(255,255,255,.85);border:1.5px solid #CECBF6;border-radius:50px;padding:8px 20px;font-size:14px;cursor:pointer;color:#533AB7;font-weight:600;font-family:sans-serif;transition:all .2s; }
+  .nav-btn:hover { background:#EEEDFE; }
+  .nav-btn:disabled { opacity:.35;cursor:default; }
+  .nav-dots { display:flex;gap:7px;align-items:center; }
+  .dot { width:8px;height:8px;border-radius:50%;background:#CECBF6;transition:all .3s;cursor:pointer; }
+  .dot.active { background:#533AB7;width:22px;border-radius:6px; }
+</style>
+
+<div class="wrap">
+  <div class="ribbon"></div>
+
+  <!-- PAGE 1 -->
+  <div class="page p1-bg active" id="pg1">
+    <span class="petal" style="left:8%;animation-duration:7s;animation-delay:0s">🌸</span>
+    <span class="petal" style="left:25%;animation-duration:9s;animation-delay:2s">🌺</span>
+    <span class="petal" style="left:55%;animation-duration:6s;animation-delay:1s">🌷</span>
+    <span class="petal" style="left:75%;animation-duration:8s;animation-delay:3s">🌸</span>
+    <span class="petal" style="left:90%;animation-duration:10s;animation-delay:.5s">🌼</span>
+    <div class="hero">
+      <p class="page-label">Page 1 of 5</p>
+      <div class="hero-emoji">🌷🌸🌺</div>
+      <h1>माँ,<br>तुमसे बहुत प्यार है</h1>
+      <p class="sub">मेरी सबसे प्यारी, मेरी सबसे खास — Happy Mother's Day 💖</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><span class="card-icon">💗</span><span class="card-title">एक छोटा सा पैगाम</span></div>
+        <p class="card-body">माँ, इस दुनिया में जितने भी शब्द हैं, शायद वो सब मिलकर भी तुम्हारे प्यार को बयान नहीं कर सकते। फिर भी मैं कोशिश करना चाहता हूँ — क्योंकि तुम इससे बहुत ज़्यादा deserve करती हो।</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-icon">🌟</span><span class="card-title">आज का दिन सिर्फ तुम्हारा है</span></div>
+        <p class="card-body"><em>हर पन्ने पर</em> मैंने अपने दिल की बात लिखी है। आगे बढ़ो और पढ़ो — यह सफर सिर्फ तुम्हारे लिए है। 🌸</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page p2-bg" id="pg2">
+    <span class="petal" style="left:12%;animation-duration:8s;animation-delay:1s">🌼</span>
+    <span class="petal" style="left:60%;animation-duration:7s;animation-delay:2.5s">🌷</span>
+    <span class="petal" style="left:85%;animation-duration:9s;animation-delay:0s">🌸</span>
+    <div class="hero">
+      <p class="page-label">Page 2 of 5</p>
+      <div class="hero-emoji">🕰️</div>
+      <h1>वो यादें जो<br>दिल में बसी हैं</h1>
+      <p class="sub">तुम्हारे साथ हर पल अनमोल है</p>
+    </div>
+    <div class="mem-grid">
+      <div class="mem-card"><span class="mem-icon">🍲</span><div class="mem-title">तुम्हारा खाना</div><p class="mem-text">जब भी घर का खाना खाता हूँ, लगता है सब ठीक हो जाएगा।</p></div>
+      <div class="mem-card"><span class="mem-icon">🤗</span><div class="mem-title">तुम्हारी गोद</div><p class="mem-text">वो जगह जहाँ दुनिया का कोई डर नहीं लगता था।</p></div>
+      <div class="mem-card"><span class="mem-icon">📚</span><div class="mem-title">रातों की लोरी</div><p class="mem-text">तुम्हारी आवाज़ में जादू था जो नींद ले आता था।</p></div>
+      <div class="mem-card"><span class="mem-icon">💪</span><div class="mem-title">तुम्हारा हौसला</div><p class="mem-text">हर बार जब मैं गिरा, तुमने उठना सिखाया।</p></div>
+    </div>
+  </div>
+
+  <!-- PAGE 3 -->
+  <div class="page p3-bg" id="pg3">
+    <span class="petal" style="left:5%;animation-duration:9s;animation-delay:0s">🌺</span>
+    <span class="petal" style="left:45%;animation-duration:7s;animation-delay:1.5s">🌸</span>
+    <span class="petal" style="left:80%;animation-duration:8s;animation-delay:3s">🌼</span>
+    <div class="hero">
+      <p class="page-label">Page 3 of 5</p>
+      <div class="hero-emoji">❤️</div>
+      <h1>तुम मेरे लिए<br>क्या हो</h1>
+      <p class="sub">हर रिश्ते से बढ़कर, हर दुआ से ऊपर</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><span class="card-icon">🏠</span><span class="card-title">मेरा पहला घर</span></div>
+        <p class="card-body">माँ, तुम घर नहीं हो — तुम <em>घर का एहसास</em> हो। जहाँ भी जाऊं, जो भी करूं, तुम्हारे प्यार की छाँव हमेशा मेरे साथ रहती है।</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-icon">🌙</span><span class="card-title">मेरी सबसे बड़ी ताकत</span></div>
+        <p class="card-body">जब भी मुश्किल आई, मैंने तुम्हें याद किया और हिम्मत मिली। तुम्हारा विश्वास मेरी सबसे बड़ी <em>दौलत</em> है।</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-icon">⭐</span><span class="card-title">मेरी रोशनी</span></div>
+        <p class="card-body">अंधेरे से अंधेरे वक्त में भी तुम्हारी मुस्कान ने राह दिखाई। तुम मेरे जीवन की <em>सबसे खूबसूरत रोशनी</em> हो।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4 -->
+  <div class="page p4-bg" id="pg4">
+    <span class="petal" style="left:20%;animation-duration:8s;animation-delay:1s">🌷</span>
+    <span class="petal" style="left:65%;animation-duration:6.5s;animation-delay:2s">🌸</span>
+    <span class="petal" style="left:88%;animation-duration:9.5s;animation-delay:0.5s">🌺</span>
+    <div class="hero">
+      <p class="page-label">Page 4 of 5</p>
+      <div class="hero-emoji">🙏</div>
+      <h1>मेरे वादे<br>तुम्हारे लिए</h1>
+      <p class="sub">दिल की गहराई से किए हुए</p>
+    </div>
+    <div class="promise-list">
+      <div class="promise-item"><span class="promise-num">🌸</span><p class="promise-text"><strong>वादा #1</strong>मैं हमेशा तुम्हारा ख्याल रखूंगा — जैसे तुमने मेरा रखा है, हर छोटी-बड़ी बात में।</p></div>
+      <div class="promise-item"><span class="promise-num">💕</span><p class="promise-text"><strong>वादा #2</strong>तुम कभी अकेली नहीं रहोगी। मैं हर कदम पर तुम्हारे साथ हूँ।</p></div>
+      <div class="promise-item"><span class="promise-num">🌟</span><p class="promise-text"><strong>वादा #3</strong>तुम्हारी हँसी को बचाए रखना मेरी ज़िम्मेदारी है — यह मैं कभी नहीं भूलूंगा।</p></div>
+      <div class="promise-item"><span class="promise-num">🤍</span><p class="promise-text"><strong>वादा #4</strong>तुम्हें हर दिन यह एहसास दिलाने की कोशिश करूंगा कि तुम कितनी खास हो।</p></div>
+    </div>
+  </div>
+
+  <!-- PAGE 5: FINAL — updated signature -->
+  <div class="page p5-bg" id="pg5">
+    <span class="petal" style="left:10%;animation-duration:7s;animation-delay:0.5s">🌸</span>
+    <span class="petal" style="left:30%;animation-duration:9s;animation-delay:1.5s">🌺</span>
+    <span class="petal" style="left:50%;animation-duration:6s;animation-delay:0s">🌷</span>
+    <span class="petal" style="left:70%;animation-duration:8s;animation-delay:2s">🌼</span>
+    <span class="petal" style="left:88%;animation-duration:7.5s;animation-delay:3s">🌸</span>
+    <div class="final-center">
+      <p class="page-label">Page 5 of 5</p>
+      <div class="final-big">👑</div>
+      <h1 class="final-h">माँ, तुम मेरी<br>दुनिया हो</h1>
+      <p class="final-sub">आज, कल और हमेशा — बस तुम्हारा प्यार चाहिए</p>
+    </div>
+    <div class="sign-card">
+      <p class="sign-text">
+        माँ, अगर मुझे फिर से ज़िंदगी मिले,<br>
+        तो मैं फिर तुम्हारा बच्चा बनना चाहूंगा।<br><br>
+        तुम्हारे बिना यह सफर अधूरा है।<br>
+        <em style="color:#993556;font-style:normal;font-weight:700">तुमसे बेइंतहा मोहब्बत है।</em><br><br>
+        Happy Mother's Day 🌷
+        <span class="sign-name">— आपका बिट्टू 💗</span>
+      </p>
+      <div style="text-align:center;margin-top:12px"><span class="hearts-big">💕💖💕</span></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← पीछे</button>
+    <div class="nav-dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">आगे →</button>
+  </div>
+
+  <div class="ribbon ribbon-bottom"></div>
+</div>
+
+<script>
+  let cur = 0;
+  const total = 5;
+  const dotsEl = document.getElementById('dots');
+  const pages = document.querySelectorAll('.page');
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot'+(i===0?' active':'');
+    d.onclick = ()=>goTo(i);
+    dotsEl.appendChild(d);
+  }
+  function goTo(n){
+    pages[cur].classList.remove('active');
+    dotsEl.children[cur].classList.remove('active');
+    cur=n;
+    pages[cur].classList.add('active');
+    dotsEl.children[cur].classList.add('active');
+    document.getElementById('prevBtn').disabled=cur===0;
+    document.getElementById('nextBtn').disabled=cur===total-1;
+    pages[cur].querySelectorAll('.card,.mem-card,.promise-item,.sign-card').forEach(el=>{
+      el.style.animation='none';el.offsetHeight;el.style.animation='';
+    });
+  }
+  function changePage(dir){goTo(Math.max(0,Math.min(total-1,cur+dir)));}
+</script>
